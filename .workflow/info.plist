@@ -7,7 +7,125 @@
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
-	<dict/>
+	<dict>
+		<key>029CBB09-328B-48A9-9376-F4F741D33812</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>735D6C75-D227-4B86-AD73-2CF169696BF1</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>95086502-D312-45B6-8C62-B1ADC095623A</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>95086502-D312-45B6-8C62-B1ADC095623A</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>AEFB09DB-F78C-4621-A49E-962649DAED9E</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
 	<key>createdby</key>
 	<string></string>
 	<key>description</key>
@@ -17,11 +135,355 @@
 	<key>name</key>
 	<string>Clip2File</string>
 	<key>objects</key>
-	<array/>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>subtext</key>
+				<string>Save to {var:folderDisplay}</string>
+				<key>text</key>
+				<string>New File Name</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>filePath="$folderName/$fileName"
+
+# 寫入檔案
+printf "%s" "$content" &gt; "$filePath"
+
+echo "$fileName"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<false/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>Saved to {var:folderDisplay}/{var:fileName}</string>
+				<key>title</key>
+				<string>Clip2file</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>name</key>
+				<string>Clip2file</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>735D6C75-D227-4B86-AD73-2CF169696BF1</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>68</integer>
+				<key>script</key>
+				<string>ObjC.import('Foundation')
+
+const QSpacePro = Application("QSpace Pro")
+
+let selectedItems = QSpacePro.selectedItems()
+let url
+
+if (selectedItems.length &gt; 0) {
+    url = selectedItems[0].urlstr()
+} else {
+    url = QSpacePro.rootItem.urlstr()
+}
+
+// URL → path
+let path = decodeURIComponent(url).slice(7)
+
+// 判斷 file / directory
+let fileManager = $.NSFileManager.defaultManager
+let isDir = Ref()
+
+fileManager.fileExistsAtPathIsDirectory($(path), isDir)
+
+if (isDir[0]) {
+    path
+} else {
+    path.substring(0, path.lastIndexOf('/'))
+}</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>7</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>95086502-D312-45B6-8C62-B1ADC095623A</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string># 計算 folderDisplay
+folderDisplay=$(python3 - &lt;&lt;'PY' "$folderName"
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+
+# 保留最後幾層
+keep_parts = 3
+
+# 每層最多幾個字
+max_len = 20
+
+parts = list(path.parts)
+
+# 去掉根目錄 /Users 這種前面部分，只保留尾端幾層
+tail_parts = parts[-keep_parts:]
+
+def trunc(s, n):
+    return s if len(s) &lt;= n else s[:n-1] + "…"
+
+tail_parts = [trunc(p, max_len) for p in tail_parts]
+
+print("…/" + "/".join(tail_parts))
+PY
+)
+
+cat &lt;&lt;EOF
+{
+  "alfredworkflow": {
+    "variables": {
+      "folderName": "$folderName",
+      "folderDisplay": "$folderDisplay"
+    }
+  }
+}
+EOF</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>fileName</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>content</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>folderName</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.transform</string>
+			<key>uid</key>
+			<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
 	<key>readme</key>
 	<string></string>
 	<key>uidata</key>
-	<dict/>
+	<dict>
+		<key>029CBB09-328B-48A9-9376-F4F741D33812</key>
+		<dict>
+			<key>xpos</key>
+			<real>735</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+		<key>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</key>
+		<dict>
+			<key>xpos</key>
+			<real>490</real>
+			<key>ypos</key>
+			<real>270</real>
+		</dict>
+		<key>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</key>
+		<dict>
+			<key>xpos</key>
+			<real>970</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+		<key>735D6C75-D227-4B86-AD73-2CF169696BF1</key>
+		<dict>
+			<key>xpos</key>
+			<real>30</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+		<key>95086502-D312-45B6-8C62-B1ADC095623A</key>
+		<dict>
+			<key>note</key>
+			<string>Grab frontmost directory</string>
+			<key>xpos</key>
+			<real>280</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+		<key>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</key>
+		<dict>
+			<key>xpos</key>
+			<real>195</real>
+			<key>ypos</key>
+			<real>270</real>
+		</dict>
+		<key>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</key>
+		<dict>
+			<key>xpos</key>
+			<real>880</real>
+			<key>ypos</key>
+			<real>270</real>
+		</dict>
+		<key>AEFB09DB-F78C-4621-A49E-962649DAED9E</key>
+		<dict>
+			<key>xpos</key>
+			<real>425</real>
+			<key>ypos</key>
+			<real>270</real>
+		</dict>
+		<key>B8F98AA3-A747-42B6-842C-6B7967AACE09</key>
+		<dict>
+			<key>xpos</key>
+			<real>1125</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+		<key>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</key>
+		<dict>
+			<key>xpos</key>
+			<real>570</real>
+			<key>ypos</key>
+			<real>240</real>
+		</dict>
+	</dict>
 	<key>userconfigurationconfig</key>
 	<array/>
 	<key>version</key>
