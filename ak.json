@@ -1,0 +1,23 @@
+{
+    "go_mod_package": "github.com/cage1016/alfred-clip2file",
+    "workflow": {
+        "folder": ".workflow",
+        "name": "Clip2File",
+        "description": "A workflow to save clipboard content to file.",
+        "category_comment": "category: Tools, Internet, Productivity, Uncategorised",
+        "category": "Tools",
+        "bundle_id": "com.kaichu.clip2file",
+        "created_by": "",
+        "web_address": "https://github.com/cage1016/alfred-clip2file",
+        "version": "0.1.0"
+    },
+    "update": {
+        "github_repo": "https://github.com/cage1016/alfred-clip2file"
+    },
+    "license": {
+        "type_comment": "support license https://github.com/nishanths/license",
+        "type": "mit",
+        "year": "2025",
+        "name": "KAI CHU CHUNG"
+    }
+}
