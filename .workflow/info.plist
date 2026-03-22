@@ -21,6 +21,32 @@
 				<false/>
 			</dict>
 		</array>
+		<key>076823E8-9EFA-43F7-B086-2C45A8A31C5A</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>12B6C79D-3EB2-4EDC-B7A5-55B1839EE6F2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>9C8E0459-D6EC-4534-8670-9216C31772B8</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</key>
 		<array>
 			<dict>
@@ -65,6 +91,42 @@
 			<dict>
 				<key>destinationuid</key>
 				<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>9C8E0459-D6EC-4534-8670-9216C31772B8</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string>Save to Pickup Folder</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>076823E8-9EFA-43F7-B086-2C45A8A31C5A</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -140,18 +202,197 @@
 			<key>config</key>
 			<dict>
 				<key>argumenttype</key>
-				<integer>0</integer>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>Clip2File</string>
 				<key>subtext</key>
-				<string>Save to {var:folderDisplay}</string>
+				<string></string>
 				<key>text</key>
-				<string>New File Name</string>
+				<string>save clipboard content to file.</string>
 				<key>withspace</key>
-				<true/>
+				<false/>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.input.keyword</string>
 			<key>uid</key>
-			<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
+			<string>12B6C79D-3EB2-4EDC-B7A5-55B1839EE6F2</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>68</integer>
+				<key>keyword</key>
+				<string>g2</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>(() =&gt; {
+    let output = [];
+
+    // Handle QSpace Pro Windows
+    const QSpacePro = Application("QSpace Pro");
+    const qSpaceProWindows = QSpacePro.windows();
+
+    if (qSpaceProWindows.length &gt; 0) {
+        qSpaceProWindows.forEach((window, index) =&gt; {
+            output.push({
+                uid: `QSpace Pro ${index + 1}`,
+                title: `QSpace Pro - ${window.name()}`,
+                subtitle: decodeURIComponent(window.rootItem.urlstr()).slice(7),
+                arg: decodeURIComponent(window.rootItem.urlstr()).slice(7),
+                variables: {
+                    action: "activate_qspace",
+                    windowId: window.id()
+                },
+                icon: {
+                    "path": "/Applications/QSpace Pro.app",
+                    "type": "fileicon"
+                }
+            });
+        });
+    } else {
+        console.log("No QSpace Pro windows found.");
+    }
+
+    // Handle Finder Windows
+    const Finder = Application('Finder');
+    const finderWindows = Finder.windows();
+
+    finderWindows.forEach((window, index) =&gt; {
+        try {
+            const windowName = window.target().name();
+            const windowPath = window.target().url().replace(/^file:\/\//, ''); // Convert to POSIX path
+            output.push({
+                uid: `Finder ${index + 1}`,
+                title: `Finder - ${windowName}`,
+                subtitle: windowPath,
+                arg: windowPath,
+                variables: {
+                    action: "activate_finder",
+                    windowId: window.id()
+                },
+                icon: {
+                    "path": "/System/Library/CoreServices/Finder.app",
+                    "type": "fileicon"
+                }
+            });
+        } catch (error) {
+            // Skip windows that cause an error
+        }
+    });
+
+    if (output.length &gt; 0) {
+        const alfredJSON = JSON.stringify({ items: output });
+        return alfredJSON;
+    } else {
+        return JSON.stringify({ items: [] });
+    }
+})();</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Pick up QSpace Pro or Finder</string>
+				<key>title</key>
+				<string>Go to QSpace Pro or Finder</string>
+				<key>type</key>
+				<integer>7</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>076823E8-9EFA-43F7-B086-2C45A8A31C5A</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>./exe listHistory</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string></string>
+				<key>title</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>9C8E0459-D6EC-4534-8670-9216C31772B8</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>content</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -182,48 +423,6 @@ echo "$fileName"</string>
 			<string>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</string>
 			<key>version</key>
 			<integer>2</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>lastpathcomponent</key>
-				<false/>
-				<key>onlyshowifquerypopulated</key>
-				<false/>
-				<key>removeextension</key>
-				<false/>
-				<key>text</key>
-				<string>Saved to {var:folderDisplay}/{var:fileName}</string>
-				<key>title</key>
-				<string>Clip2file</string>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.output.notification</string>
-			<key>uid</key>
-			<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>acceptsfiles</key>
-				<false/>
-				<key>acceptsmulti</key>
-				<integer>0</integer>
-				<key>acceptstext</key>
-				<true/>
-				<key>acceptsurls</key>
-				<true/>
-				<key>name</key>
-				<string>Clip2file</string>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.trigger.universalaction</string>
-			<key>uid</key>
-			<string>735D6C75-D227-4B86-AD73-2CF169696BF1</string>
-			<key>version</key>
-			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -336,20 +535,61 @@ EOF</string>
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>argument</key>
-				<string></string>
-				<key>passthroughargument</key>
-				<false/>
-				<key>variables</key>
-				<dict>
-					<key>fileName</key>
-					<string>{query}</string>
-				</dict>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>subtext</key>
+				<string>Save to {var:folderDisplay}</string>
+				<key>text</key>
+				<string>New File Name</string>
+				<key>withspace</key>
+				<true/>
 			</dict>
 			<key>type</key>
-			<string>alfred.workflow.utility.argument</string>
+			<string>alfred.workflow.input.keyword</string>
 			<key>uid</key>
-			<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
+			<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<false/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>Saved to {var:folderDisplay}/{var:fileName}</string>
+				<key>title</key>
+				<string>Clip2file</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsfiles</key>
+				<false/>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>acceptstext</key>
+				<true/>
+				<key>acceptsurls</key>
+				<true/>
+				<key>name</key>
+				<string>Clip2file</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.universalaction</string>
+			<key>uid</key>
+			<string>735D6C75-D227-4B86-AD73-2CF169696BF1</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -370,6 +610,26 @@ EOF</string>
 			<string>alfred.workflow.utility.argument</string>
 			<key>uid</key>
 			<string>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string></string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>fileName</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -414,74 +674,102 @@ EOF</string>
 		<key>029CBB09-328B-48A9-9376-F4F741D33812</key>
 		<dict>
 			<key>xpos</key>
-			<real>735</real>
+			<real>1260</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
+		</dict>
+		<key>076823E8-9EFA-43F7-B086-2C45A8A31C5A</key>
+		<dict>
+			<key>xpos</key>
+			<real>540</real>
+			<key>ypos</key>
+			<real>90</real>
+		</dict>
+		<key>12B6C79D-3EB2-4EDC-B7A5-55B1839EE6F2</key>
+		<dict>
+			<key>xpos</key>
+			<real>30</real>
+			<key>ypos</key>
+			<real>90</real>
 		</dict>
 		<key>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</key>
 		<dict>
 			<key>xpos</key>
-			<real>490</real>
+			<real>1025</real>
 			<key>ypos</key>
-			<real>270</real>
+			<real>435</real>
 		</dict>
 		<key>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</key>
 		<dict>
 			<key>xpos</key>
-			<real>970</real>
+			<real>1505</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
 		</dict>
 		<key>735D6C75-D227-4B86-AD73-2CF169696BF1</key>
 		<dict>
 			<key>xpos</key>
 			<real>30</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
 		</dict>
 		<key>95086502-D312-45B6-8C62-B1ADC095623A</key>
 		<dict>
 			<key>note</key>
 			<string>Grab frontmost directory</string>
 			<key>xpos</key>
-			<real>280</real>
+			<real>735</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
+		</dict>
+		<key>9C8E0459-D6EC-4534-8670-9216C31772B8</key>
+		<dict>
+			<key>xpos</key>
+			<real>215</real>
+			<key>ypos</key>
+			<real>90</real>
+		</dict>
+		<key>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</key>
+		<dict>
+			<key>xpos</key>
+			<real>435</real>
+			<key>ypos</key>
+			<real>120</real>
 		</dict>
 		<key>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</key>
 		<dict>
 			<key>xpos</key>
-			<real>195</real>
+			<real>430</real>
 			<key>ypos</key>
-			<real>270</real>
+			<real>435</real>
 		</dict>
 		<key>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</key>
 		<dict>
 			<key>xpos</key>
-			<real>880</real>
+			<real>1415</real>
 			<key>ypos</key>
-			<real>270</real>
+			<real>435</real>
 		</dict>
 		<key>AEFB09DB-F78C-4621-A49E-962649DAED9E</key>
 		<dict>
 			<key>xpos</key>
-			<real>425</real>
+			<real>960</real>
 			<key>ypos</key>
-			<real>270</real>
+			<real>435</real>
 		</dict>
 		<key>B8F98AA3-A747-42B6-842C-6B7967AACE09</key>
 		<dict>
 			<key>xpos</key>
-			<real>1125</real>
+			<real>1660</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
 		</dict>
 		<key>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</key>
 		<dict>
 			<key>xpos</key>
-			<real>570</real>
+			<real>1105</real>
 			<key>ypos</key>
-			<real>240</real>
+			<real>405</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
