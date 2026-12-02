@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Dusk Indigo-Slate Squircle Tile -->
+    <linearGradient id="bgSquircle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353F59"/>
+      <stop offset="100%" stop-color="#1E2436"/>
+    </linearGradient>
+
+    <!-- Warm Cream Note Sheet -->
+    <linearGradient id="noteSheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF4"/>
+      <stop offset="100%" stop-color="#F2E7D8"/>
+    </linearGradient>
+
+    <!-- Folded Top-Right Corner -->
+    <linearGradient id="noteFold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8D6BE"/>
+      <stop offset="100%" stop-color="#D4BC9E"/>
+    </linearGradient>
+
+    <!-- Sculptural Apricot-Gold Clip-Ribbon -->
+    <linearGradient id="clipRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB76B"/>
+      <stop offset="55%" stop-color="#F08A4B"/>
+      <stop offset="100%" stop-color="#D95D39"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS Squircle Container with Generous Optical Margin -->
+  <rect x="36" y="36" width="440" height="440" rx="102" fill="url(#bgSquircle)"/>
+  <!-- Subtle Top-Inner Rim Highlight (Dark-Mode & Selected-Row Clarity) -->
+  <rect x="40" y="40" width="432" height="432" rx="98" fill="none" stroke="#A6B4D6" stroke-opacity="0.22" stroke-width="5"/>
+
+  <!-- Soft Shadow Under Note Page -->
+  <path d="M 180 156 H 316 L 392 232 V 396 A 24 24 0 0 1 368 420 H 180 A 24 24 0 0 1 156 396 V 180 A 24 24 0 0 1 180 156 Z"
+        fill="#0E121D" opacity="0.34"/>
+
+  <!-- Crisp Warm-Cream Note Page (Shifted Lower-Right for Dynamic Balance) -->
+  <path d="M 172 146 H 308 L 384 222 V 386 A 24 24 0 0 1 360 410 H 172 A 24 24 0 0 1 148 386 V 170 A 24 24 0 0 1 172 146 Z"
+        fill="url(#noteSheet)"/>
+
+  <!-- Folded Top-Right Corner of Note -->
+  <path d="M 308 146 V 202 A 20 20 0 0 0 328 222 H 384 Z"
+        fill="url(#noteFold)"/>
+
+  <!-- Two Bold Minimalist Note Lines on Lower Half -->
+  <rect x="206" y="294" width="128" height="22" rx="11" fill="#3A4560" opacity="0.82"/>
+  <rect x="206" y="336" width="90" height="22" rx="11" fill="#8C97B0" opacity="0.80"/>
+
+  <!-- Shadow of Paperclip Arcing onto Note -->
+  <path d="M 122 252 V 164 A 54 54 0 0 1 230 164 V 256 A 28 28 0 0 1 174 256 V 180"
+        fill="none" stroke="#141926" stroke-opacity="0.32" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"
+        transform="translate(8, 10)"/>
+
+  <!-- Sculptural Apricot-Gold Paperclip Clamping onto the Note Edge -->
+  <path d="M 122 248 V 160 A 54 54 0 0 1 230 160 V 252 A 28 28 0 0 1 174 252 V 178"
+        fill="none" stroke="url(#clipRibbon)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Crisp Specular Accent along Outer Paperclip Curve -->
+  <path d="M 122 206 V 160 A 54 54 0 0 1 206 116"
+        fill="none" stroke="#FFE0B5" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Crisp Downward Action Dot / Tuck Accent at Clip Tip (Reinforces "Save Into Note") -->
+  <circle cx="174" cy="178" r="7" fill="#FFF7EB" opacity="0.9"/>
+</svg>
