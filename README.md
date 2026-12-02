@@ -2,6 +2,8 @@
 
 An **Alfred 6** workflow to browse your text clipboard history with a live Markdown preview and save snippets directly to files using configurable filename & extension templates.
 
+![Clip2Note Screenshot](screenshot.png)
+
 ## Features
 
 - **Side-by-side Clipboard History & Live Markdown Preview**: Standalone Alfred 6 Native UI (`history.alfredui`) with instant search, keyboard navigation (`↑`/`↓`), and live Markdown rendering (`markdownarea`).
