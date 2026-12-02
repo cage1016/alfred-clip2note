@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Alfred UI preload script: load clipboard history rows for two-pane preview."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import (  # noqa: E402
+    format_clipboard_time,
+    load_clipboard_history,
+    one_line_preview,
+)
+
+
+def main() -> int:
+    try:
+        records = load_clipboard_history(limit=50)
+    except Exception as exc:
+        action = {
+            "update": {
+                "ids": {
+                    "history_list": {
+                        "placeholder": f"無法讀取 clipboard 歷史: {exc}",
+                        "data": {"src": []},
+                    },
+                    "detail_meta_label": {"text": "Error"},
+                    "preview_area": {"text": str(exc)},
+                }
+            }
+        }
+        print(json.dumps(action, ensure_ascii=False))
+        return 0
+
+    if not records:
+        action = {
+            "update": {
+                "ids": {
+                    "history_list": {
+                        "placeholder": "找不到 clipboard 歷史，請確認 Alfred Clipboard History 已啟用。",
+                        "data": {"src": []},
+                    },
+                    "detail_meta_label": {"text": "No clipboard items"},
+                    "preview_area": {"text": ""},
+                }
+            }
+        }
+        print(json.dumps(action, ensure_ascii=False))
+        return 0
+
+    rows = []
+    for idx, rec in enumerate(records):
+        uid = rec.data_hash or f"clip-{idx}"
+        ts_str = format_clipboard_time(rec.ts)
+        app_str = rec.app.strip() or "Unknown"
+        lines = len(rec.item.splitlines()) if rec.item else 0
+        chars = len(rec.item)
+        detail_meta = f"{app_str}  ·  {ts_str}  ·  {lines} lines · {chars:,} chars"
+
+        rows.append(
+            {
+                "uid": uid,
+                "row_title.text": one_line_preview(rec.item, max_chars=70),
+                "row_meta.text": f"{app_str} · {ts_str}",
+                "fulltext": rec.item,
+                "detail_meta": detail_meta,
+            }
+        )
+
+    first = rows[0]
+    action = {
+        "update": {
+            "ids": {
+                "history_list": {
+                    "data": {"src": rows},
+                    "select": first["uid"],
+                },
+                "detail_meta_label": {"text": first["detail_meta"]},
+                "preview_area": {"text": first["fulltext"]},
+            }
+        }
+    }
+    print(json.dumps(action, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

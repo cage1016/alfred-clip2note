@@ -1,0 +1,273 @@
+{
+  "bundleid": "com.kaichu.clip2note",
+  "iconpath": "../icon.png",
+  "variablesconfig": {
+    "filename_templates": { "src": "variable", "default": "", "scriptenv": true },
+    "extension_templates": { "src": "variable", "default": "", "scriptenv": true },
+    "default_title": { "src": "variable", "default": "meeting notes", "scriptenv": true },
+    "last_template": { "default": "", "persist": true, "scriptenv": true },
+    "last_extension": { "default": "", "persist": true, "scriptenv": true },
+    "content": { "default": "", "scriptenv": true },
+    "picked_folder": { "default": "", "scriptenv": true },
+    "folder_items": { "default": [], "scriptenv": true }
+  },
+  "window": {
+    "id": "clip2note_history_window",
+    "title": "Clip2Note — Clipboard History",
+    "size": { "width": 920, "height": 580 },
+    "minsize": { "width": 680, "height": 420 },
+    "frameautosave": true,
+    "padding": 14,
+    "root": {
+      "id": "history_root",
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "shortcuts": [
+        {
+          "shortcut": "⎋",
+          "action": { "type": "json", "src": { "finish": {} } }
+        },
+        {
+          "shortcut": "⌘W",
+          "action": { "type": "json", "src": { "finish": {} } }
+        },
+        {
+          "shortcut": "↓",
+          "action": { "type": "function", "src": "history_list", "args": "selectnext" }
+        },
+        {
+          "shortcut": "↑",
+          "action": { "type": "function", "src": "history_list", "args": "selectprevious" }
+        }
+      ],
+      "events": [
+        {
+          "triggers": ["preload"],
+          "action": {
+            "type": "script",
+            "src": "scripts/load_history",
+            "async": true
+          }
+        }
+      ],
+      "components": [
+        {
+          "id": "search_query",
+          "type": "textfield",
+          "placeholder": "Search clipboard history…",
+          "focus": true,
+          "bordered": true,
+          "font": { "size": "large" },
+          "constraints": { "region": "top" },
+          "events": [
+            {
+              "triggers": ["changed"],
+              "action": {
+                "type": "function",
+                "src": "history_list",
+                "args": "filterdata"
+              }
+            },
+            {
+              "triggers": ["actioned"],
+              "action": {
+                "type": "script",
+                "src": "scripts/open_save_sheet",
+                "async": true,
+                "args": ["{value:history_list.selected.fulltext}"]
+              }
+            }
+          ]
+        },
+        {
+          "id": "split_pane",
+          "type": "view",
+          "layout": "flex",
+          "cols": 2,
+          "rows": 1,
+          "spacing": 10,
+          "constraints": {
+            "region": "centre",
+            "size": { "width": 0, "height": 340 }
+          },
+          "components": [
+            {
+              "id": "history_list",
+              "type": "dataview",
+              "cols": 1,
+              "placeholder": "Loading clipboard history…",
+              "spacing": 2,
+              "behaviour": {
+                "selection": {
+                  "wrap": "vertical",
+                  "allowempty": false
+                }
+              },
+              "constraints": {
+                "grid": { "col": 0, "row": 0, "colweight": 0.44, "rowweight": 1.0 }
+              },
+              "cell": {
+                "height": 46,
+                "init": {
+                  "row_box.background": null,
+                  "row_title.colour": "labelColor",
+                  "row_meta.colour": "secondaryLabelColor"
+                },
+                "selected": {
+                  "row_box.background": "alfredSelectedResultBackgroundColor",
+                  "row_title.colour": "alfredSelectedResultTextColor",
+                  "row_meta.colour": "alfredSelectedResultTextColor"
+                },
+                "root": {
+                  "id": "row_box",
+                  "type": "view",
+                  "layout": "border",
+                  "padding": 6,
+                  "cornerradius": 6,
+                  "components": [
+                    {
+                      "id": "row_title",
+                      "type": "label",
+                      "linebreak": "truncatetail",
+                      "font": { "size": "default" },
+                      "constraints": { "region": "top" }
+                    },
+                    {
+                      "id": "row_meta",
+                      "type": "label",
+                      "linebreak": "truncatetail",
+                      "font": { "size": "extrasmall" },
+                      "colour": "secondaryLabelColor",
+                      "constraints": { "region": "bottom" }
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "filter": {
+                  "type": "basic",
+                  "args": ["row_title.text", "row_meta.text", "fulltext"],
+                  "match": "{value:search_query.text}",
+                  "matchmode": "wordmatchanyorder",
+                  "matchempty": true
+                },
+                "src": []
+              },
+              "events": [
+                {
+                  "triggers": ["changed"],
+                  "action": {
+                    "type": "json",
+                    "variables": {
+                      "p_text": "{value:self.selected.fulltext}",
+                      "p_meta": "{value:self.selected.detail_meta}"
+                    },
+                    "src": {
+                      "update": {
+                        "ids": {
+                          "preview_area": { "text": "{var:p_text}" },
+                          "detail_meta_label": { "text": "{var:p_meta}" }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "triggers": ["doubleclicked"],
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/open_save_sheet",
+                    "async": true,
+                    "args": ["{value:self.selected.fulltext}"]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "preview_pane",
+              "type": "view",
+              "layout": "border",
+              "spacing": 6,
+              "constraints": {
+                "grid": { "col": 1, "row": 0, "colweight": 0.56, "rowweight": 1.0 }
+              },
+              "components": [
+                {
+                  "id": "detail_meta_label",
+                  "type": "label",
+                  "text": "Preview",
+                  "colour": "secondaryLabelColor",
+                  "font": { "size": "small", "monospaced": "digits" },
+                  "linebreak": "truncatetail",
+                  "constraints": { "region": "top" }
+                },
+                {
+                  "id": "preview_box",
+                  "type": "view",
+                  "layout": "stack",
+                  "padding": 10,
+                  "cornerradius": 8,
+                  "cliptobounds": true,
+                  "background": "controlBackgroundColor",
+                  "constraints": {
+                    "region": "centre",
+                    "size": { "width": 0, "height": 280 }
+                  },
+                  "components": [
+                    {
+                      "id": "preview_area",
+                      "type": "markdownarea",
+                      "font": { "size": "default" },
+                      "linespacing": 3.0,
+                      "paragraphspacing": 6.0,
+                      "behaviour": {
+                        "mode": "replace",
+                        "scroll": "start"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "history_footer_bar",
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "constraints": { "region": "bottom" },
+          "components": [
+            {
+              "id": "history_footer",
+              "type": "label",
+              "text": "↩ Next (Filename & Folder)   ·   ↑↓ Preview   ·   ⎋ Cancel",
+              "colour": "secondaryLabelColor",
+              "font": { "size": "small" },
+              "constraints": { "region": "left", "position": "left" }
+            },
+            {
+              "id": "next_btn",
+              "type": "button",
+              "text": "Save As…",
+              "shortcut": "⌘↩",
+              "constraints": { "region": "right", "position": "right" },
+              "events": [
+                {
+                  "triggers": ["actioned"],
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/open_save_sheet",
+                    "async": true,
+                    "args": ["{value:history_list.selected.fulltext}"]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "bundleid": "com.kaichu.clip2note",
+  "iconpath": "../icon.png",
+  "variablesconfig": {
+    "content": { "src": "variable", "default": "", "scriptenv": true },
+    "preset_folder": { "src": "variable", "default": "", "scriptenv": true },
+    "filename_templates": { "src": "variable", "default": "", "scriptenv": true },
+    "extension_templates": { "src": "variable", "default": "", "scriptenv": true },
+    "default_title": { "src": "variable", "default": "meeting notes", "scriptenv": true },
+    "last_template": { "default": "", "persist": true, "scriptenv": true },
+    "last_extension": { "default": "", "persist": true, "scriptenv": true },
+    "picked_folder": { "default": "", "scriptenv": true },
+    "folder_items": { "default": [], "scriptenv": true }
+  },
+  "window": {
+    "id": "clip2note_window",
+    "title": "Clip2Note — Save Note",
+    "size": { "width": 640, "height": 280 },
+    "minsize": { "width": 520, "height": 250 },
+    "frameautosave": true,
+    "padding": 16,
+    "root": {
+      "id": "root_view",
+      "type": "view",
+      "layout": "border",
+      "spacing": 12,
+      "shortcuts": [
+        {
+          "shortcut": "⎋",
+          "action": { "type": "json", "src": { "finish": {} } }
+        },
+        {
+          "shortcut": "⌘W",
+          "action": { "type": "json", "src": { "finish": {} } }
+        }
+      ],
+      "events": [
+        {
+          "triggers": ["preload"],
+          "action": {
+            "type": "script",
+            "src": "scripts/init_panel",
+            "async": true
+          }
+        }
+      ],
+      "components": [
+        {
+          "id": "header_bar",
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "constraints": { "region": "top" },
+          "components": [
+            {
+              "id": "header_title",
+              "type": "label",
+              "text": "Clip2Note — Filename",
+              "font": { "size": "medium", "weight": "semibold" },
+              "constraints": { "region": "left", "position": "left" }
+            },
+            {
+              "id": "meta_label",
+              "type": "label",
+              "text": "Loading…",
+              "colour": "secondaryLabelColor",
+              "font": { "size": "small", "monospaced": "digits" },
+              "textalign": "right",
+              "constraints": { "region": "right", "position": "right" }
+            }
+          ]
+        },
+        {
+          "id": "form_container",
+          "type": "view",
+          "layout": "form",
+          "spacing": 8,
+          "constraints": { "region": "centre" },
+          "components": [
+            {
+              "type": "label",
+              "text": "Template"
+            },
+            {
+              "id": "template_picker",
+              "type": "picker",
+              "items": [
+                { "text": "Loading templates…", "value": "{title}" }
+              ],
+              "selected": "{title}",
+              "events": [
+                {
+                  "triggers": ["changed"],
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/apply_template",
+                    "args": [
+                      "template",
+                      "{value:template_picker.selected.value}",
+                      "{value:filename_input.text}",
+                      "{value:ext_picker.selected.value}",
+                      "{value:custom_ext_input.text}",
+                      "{value:folder_picker.selected.value}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "label",
+              "text": "Filename"
+            },
+            {
+              "id": "filename_input",
+              "type": "textfield",
+              "placeholder": "Enter filename (optional .ext overrides Extension)",
+              "focus": true,
+              "bordered": true,
+              "events": [
+                {
+                  "triggers": ["typingstopped"],
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/apply_template",
+                    "args": [
+                      "filename",
+                      "{value:template_picker.selected.value}",
+                      "{value:filename_input.text}",
+                      "{value:ext_picker.selected.value}",
+                      "{value:custom_ext_input.text}",
+                      "{value:folder_picker.selected.value}"
+                    ]
+                  }
+                },
+                {
+                  "triggers": ["actioned"],
+                  "action": {
+                    "type": "script",
+                    "src": "scripts/save_file",
+                    "args": [
+                      "{value:folder_picker.selected.value}",
+                      "{value:filename_input.text}",
+                      "{value:ext_picker.selected.value}",
+                      "{value:custom_ext_input.text}",
+                      "{value:template_picker.selected.value}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "label",
+              "text": "Extension"
+            },
+            {
+              "id": "format_row",
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "components": [
+                {
+                  "id": "ext_picker",
+                  "type": "picker",
+                  "constraints": { "region": "centre" },
+                  "selected": "md",
+                  "items": [
+                    { "text": "Loading extensions…", "value": "md" }
+                  ],
+                  "events": [
+                    {
+                      "triggers": ["changed"],
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/apply_template",
+                        "args": [
+                          "ext",
+                          "{value:template_picker.selected.value}",
+                          "{value:filename_input.text}",
+                          "{value:ext_picker.selected.value}",
+                          "{value:custom_ext_input.text}",
+                          "{value:folder_picker.selected.value}"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "custom_ext_input",
+                  "type": "textfield",
+                  "placeholder": "Custom ext (e.g. csv)",
+                  "bordered": true,
+                  "constraints": {
+                    "region": "right",
+                    "size": { "width": 150, "height": 0 }
+                  },
+                  "events": [
+                    {
+                      "triggers": ["typingstopped"],
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/apply_template",
+                        "args": [
+                          "custom_ext",
+                          "{value:template_picker.selected.value}",
+                          "{value:filename_input.text}",
+                          "{value:ext_picker.selected.value}",
+                          "{value:custom_ext_input.text}",
+                          "{value:folder_picker.selected.value}"
+                        ]
+                      }
+                    },
+                    {
+                      "triggers": ["actioned"],
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/save_file",
+                        "args": [
+                          "{value:folder_picker.selected.value}",
+                          "{value:filename_input.text}",
+                          "{value:ext_picker.selected.value}",
+                          "{value:custom_ext_input.text}",
+                          "{value:template_picker.selected.value}"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "label",
+              "text": "Folder"
+            },
+            {
+              "id": "folder_row",
+              "type": "view",
+              "layout": "border",
+              "spacing": 8,
+              "components": [
+                {
+                  "id": "folder_picker",
+                  "type": "picker",
+                  "constraints": { "region": "centre" },
+                  "items": [
+                    { "text": "Detecting folder…", "value": "" }
+                  ],
+                  "selected": "",
+                  "events": [
+                    {
+                      "triggers": ["changed"],
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/apply_template",
+                        "args": [
+                          "preview",
+                          "{value:template_picker.selected.value}",
+                          "{value:filename_input.text}",
+                          "{value:ext_picker.selected.value}",
+                          "{value:custom_ext_input.text}",
+                          "{value:folder_picker.selected.value}"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "browse_btn",
+                  "type": "button",
+                  "text": "Browse…",
+                  "constraints": { "region": "right" },
+                  "events": [
+                    {
+                      "triggers": ["actioned"],
+                      "action": {
+                        "type": "json",
+                        "src": {
+                          "opendialog": {
+                            "canchoosefiles": false,
+                            "canchoosefolders": true,
+                            "multiselect": false,
+                            "prompt": "Choose Folder",
+                            "setvariable": "picked_folder",
+                            "action": {
+                              "type": "script",
+                              "src": "scripts/choose_folder",
+                              "args": [
+                                "{var:picked_folder}",
+                                "{value:filename_input.text}",
+                                "{value:ext_picker.selected.value}",
+                                "{value:custom_ext_input.text}"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "footer_bar",
+          "type": "view",
+          "layout": "border",
+          "spacing": 8,
+          "constraints": { "region": "bottom" },
+          "components": [
+            {
+              "id": "status_label",
+              "type": "label",
+              "text": "",
+              "colour": "secondaryLabelColor",
+              "font": { "size": "small" },
+              "linebreak": "truncatemiddle",
+              "constraints": {
+                "region": "centre",
+                "position": "left",
+                "stretch": "horizontal"
+              }
+            },
+            {
+              "id": "footer_buttons",
+              "type": "view",
+              "layout": "inline",
+              "direction": "horizontal",
+              "spacing": 8,
+              "constraints": { "region": "right" },
+              "components": [
+                {
+                  "id": "cancel_btn",
+                  "type": "button",
+                  "text": "Cancel",
+                  "events": [
+                    {
+                      "triggers": ["actioned"],
+                      "action": { "type": "json", "src": { "finish": {} } }
+                    }
+                  ]
+                },
+                {
+                  "id": "save_btn",
+                  "type": "button",
+                  "text": "Save",
+                  "shortcut": "⌘↩",
+                  "events": [
+                    {
+                      "triggers": ["actioned"],
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/save_file",
+                        "args": [
+                          "{value:folder_picker.selected.value}",
+                          "{value:filename_input.text}",
+                          "{value:ext_picker.selected.value}",
+                          "{value:custom_ext_input.text}",
+                          "{value:template_picker.selected.value}"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

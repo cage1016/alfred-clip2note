@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Alfred UI script: save clipboard content to disk with collision-safe auto-numbering."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import (  # noqa: E402
+    format_folder_display,
+    get_system_clipboard,
+    save_content_to_file,
+)
+
+
+def _arg(idx: int) -> str:
+    if idx >= len(sys.argv):
+        return ""
+    val = sys.argv[idx]
+    return "" if val == "<null>" else val
+
+
+def main() -> int:
+    folder_path = _arg(1)
+    raw_filename = _arg(2)
+    selected_ext = _arg(3)
+    custom_ext = _arg(4)
+    selected_template = _arg(5)
+
+    content = os.environ.get("content", "")
+    if content == "<null>":
+        content = ""
+    if not content:
+        content = get_system_clipboard()
+
+    try:
+        saved_path, renamed = save_content_to_file(
+            folder_path=folder_path,
+            raw_filename=raw_filename,
+            content=content,
+            selected_ext=selected_ext,
+            custom_ext=custom_ext,
+        )
+    except Exception as exc:
+        err_action = {
+            "sound": {"src": "Basso"},
+            "update": {
+                "ids": {
+                    "status_label": {
+                        "text": f"Error: {exc}",
+                        "colour": "systemRedColor",
+                    }
+                }
+            },
+        }
+        print(json.dumps(err_action, ensure_ascii=False))
+        return 0
+
+    display_folder = format_folder_display(str(saved_path.parent))
+    note_suffix = " (auto-numbered)" if renamed else ""
+    persist_ext = custom_ext.strip().lstrip(".").lower() or selected_ext
+
+    done_action = {
+        "variables": {
+            "last_template": selected_template,
+            "last_extension": persist_ext,
+        },
+        "notification": {
+            "post": {
+                "uid": "clip2note-saved",
+                "title": "Clip2Note",
+                "text": f"Saved to {display_folder}/{saved_path.name}{note_suffix}",
+            }
+        },
+        "finish": {
+            "args": str(saved_path),
+            "variables": {
+                "savedPath": str(saved_path),
+                "fileName": saved_path.name,
+                "folderName": str(saved_path.parent),
+            },
+        },
+    }
+    print(json.dumps(done_action, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

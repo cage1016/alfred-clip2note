@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Alfred UI preload script: initialize folders, filename templates, and extension templates."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import (  # noqa: E402
+    clean_ext,
+    format_folder_display,
+    get_system_clipboard,
+    list_open_folders,
+    parse_extensions,
+    parse_templates,
+    render_template,
+    resolve_filename,
+)
+
+
+def main() -> int:
+    content = os.environ.get("content", "")
+    if content == "<null>":
+        content = ""
+    if not content:
+        content = get_system_clipboard()
+
+    preset_folder = os.environ.get("preset_folder", "")
+    if preset_folder == "<null>":
+        preset_folder = ""
+
+    templates = parse_templates(os.environ.get("filename_templates", ""))
+    last_template = os.environ.get("last_template", "")
+    selected_template = last_template if last_template in templates else templates[0]
+
+    default_title = os.environ.get("default_title", "meeting notes")
+    if default_title == "<null>":
+        default_title = ""
+
+    extensions = parse_extensions(os.environ.get("extension_templates", ""))
+    ext_values = {v for v, _ in extensions}
+    ext_items = []
+    for val, label in extensions:
+        if val == "none" and ext_items:
+            ext_items.append({"type": "separator"})
+        ext_items.append({"text": label, "value": val})
+
+    last_ext = clean_ext(os.environ.get("last_extension", ""))
+    custom_ext = ""
+    if last_ext and last_ext in ext_values:
+        selected_ext = last_ext
+    elif last_ext:
+        selected_ext = "none"
+        custom_ext = last_ext
+    else:
+        selected_ext = extensions[0][0] if extensions else "md"
+
+    template_items = [{"text": tpl, "value": tpl} for tpl in templates]
+    initial_filename = render_template(selected_template, title=default_title)
+
+    folders = list_open_folders(preset_folder=preset_folder)
+    folder_items = [{"text": cand.label, "value": cand.path} for cand in folders]
+    selected_folder = folder_items[0]["value"] if folder_items else ""
+
+    lines = len(content.splitlines()) if content else 0
+    chars = len(content)
+    meta_text = f"{lines} lines · {chars:,} chars"
+
+    try:
+        resolved = resolve_filename(initial_filename, selected_ext=selected_ext, custom_ext=custom_ext)
+        folder_disp = format_folder_display(selected_folder) if selected_folder else ""
+        status_text = f"→ {folder_disp}/{resolved}" if folder_disp else f"→ {resolved}"
+        status_colour = "secondaryLabelColor"
+    except ValueError as exc:
+        status_text = str(exc)
+        status_colour = "systemOrangeColor"
+
+    action = {
+        "variables": {
+            "folder_items": folder_items,
+            "content": content,
+        },
+        "update": {
+            "ids": {
+                "meta_label": {"text": meta_text},
+                "template_picker": {
+                    "items": template_items,
+                    "selected": selected_template,
+                },
+                "filename_input": {"text": initial_filename},
+                "ext_picker": {
+                    "items": ext_items,
+                    "selected": selected_ext,
+                },
+                "custom_ext_input": {"text": custom_ext},
+                "folder_picker": {
+                    "items": folder_items,
+                    "selected": selected_folder,
+                },
+                "status_label": {
+                    "text": status_text,
+                    "colour": status_colour,
+                },
+            }
+        },
+    }
+    print(json.dumps(action, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

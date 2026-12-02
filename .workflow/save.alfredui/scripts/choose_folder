@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Alfred UI script: add a folder chosen via opendialog to folder_picker."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import format_folder_display, resolve_filename  # noqa: E402
+
+
+def _arg(idx: int) -> str:
+    if idx >= len(sys.argv):
+        return ""
+    val = sys.argv[idx]
+    return "" if val == "<null>" else val
+
+
+def main() -> int:
+    picked = _arg(1)
+    filename = _arg(2)
+    selected_ext = _arg(3)
+    custom_ext = _arg(4)
+
+    if not picked:
+        return 0
+
+    raw_items = os.environ.get("folder_items", "[]")
+    try:
+        items = json.loads(raw_items)
+        if not isinstance(items, list):
+            items = []
+    except json.JSONDecodeError:
+        items = []
+
+    if not any(isinstance(i, dict) and i.get("value") == picked for i in items):
+        label = f"[Chosen] {format_folder_display(picked, keep_parts=2, max_len=24)}"
+        items.insert(0, {"text": label, "value": picked})
+
+    try:
+        resolved = resolve_filename(filename, selected_ext=selected_ext, custom_ext=custom_ext)
+        status_text = f"→ {format_folder_display(picked)}/{resolved}"
+        status_colour = "secondaryLabelColor"
+    except ValueError as exc:
+        status_text = str(exc)
+        status_colour = "systemOrangeColor"
+
+    action = {
+        "variables": {"folder_items": items},
+        "update": {
+            "ids": {
+                "folder_picker": {
+                    "items": items,
+                    "selected": picked,
+                },
+                "status_label": {
+                    "text": status_text,
+                    "colour": status_colour,
+                },
+            }
+        },
+    }
+    print(json.dumps(action, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

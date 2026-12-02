@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Alfred UI script: expand template, enforce extension guards, and refresh filename preview."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import (  # noqa: E402
+    format_folder_display,
+    has_typed_extension,
+    render_template,
+    resolve_filename,
+)
+
+
+def _arg(idx: int) -> str:
+    if idx >= len(sys.argv):
+        return ""
+    val = sys.argv[idx]
+    return "" if val == "<null>" else val
+
+
+def main() -> int:
+    mode = _arg(1) or "preview"
+    template = _arg(2)
+    current_filename = _arg(3)
+    selected_ext = _arg(4)
+    custom_ext = _arg(5)
+    folder_path = _arg(6)
+
+    updates = {}
+    filename = current_filename
+
+    if mode == "template" and template:
+        default_title = os.environ.get("default_title", "meeting notes")
+        if default_title == "<null>":
+            default_title = ""
+        filename = render_template(template, title=default_title)
+        updates["filename_input"] = {"text": filename}
+    elif mode == "ext":
+        custom_ext = ""
+        updates["custom_ext_input"] = {"text": "", "enabled": True}
+    elif mode == "custom_ext":
+        if custom_ext.strip():
+            selected_ext = "none"
+            updates["ext_picker"] = {"selected": "none", "enabled": True}
+
+    # Foolproof guard: when Filename already includes an extension, lock Extension & Custom ext
+    if has_typed_extension(filename):
+        selected_ext = "none"
+        custom_ext = ""
+        updates["ext_picker"] = {"enabled": False, "selected": "none"}
+        updates["custom_ext_input"] = {"enabled": False}
+    elif mode in ("filename", "template"):
+        updates.setdefault("ext_picker", {})["enabled"] = True
+        updates.setdefault("custom_ext_input", {})["enabled"] = True
+
+    try:
+        resolved = resolve_filename(filename, selected_ext=selected_ext, custom_ext=custom_ext)
+        folder_disp = format_folder_display(folder_path) if folder_path else ""
+        status_text = f"→ {folder_disp}/{resolved}" if folder_disp else f"→ {resolved}"
+        updates["status_label"] = {
+            "text": status_text,
+            "colour": "secondaryLabelColor",
+        }
+    except ValueError as exc:
+        updates["status_label"] = {
+            "text": str(exc),
+            "colour": "systemOrangeColor",
+        }
+
+    print(json.dumps({"update": {"ids": updates}}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

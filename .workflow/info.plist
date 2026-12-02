@@ -3,29 +3,16 @@
 <plist version="1.0">
 <dict>
 	<key>bundleid</key>
-	<string>com.kaichu.clip2file</string>
+	<string>com.kaichu.clip2note</string>
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
 	<dict>
-		<key>029CBB09-328B-48A9-9376-F4F741D33812</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
 		<key>076823E8-9EFA-43F7-B086-2C45A8A31C5A</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
+				<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -51,20 +38,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
+				<string>C8F7E3D1-4B2A-4D89-9E12-7A6B5C4D3E2F</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -86,99 +60,11 @@
 				<false/>
 			</dict>
 		</array>
-		<key>95086502-D312-45B6-8C62-B1ADC095623A</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>9C8E0459-D6EC-4534-8670-9216C31772B8</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</string>
-				<key>modifiers</key>
-				<integer>524288</integer>
-				<key>modifiersubtext</key>
-				<string>Save to Pickup Folder</string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-			<dict>
-				<key>destinationuid</key>
-				<string>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>076823E8-9EFA-43F7-B086-2C45A8A31C5A</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
 		<key>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>95086502-D312-45B6-8C62-B1ADC095623A</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>AEFB09DB-F78C-4621-A49E-962649DAED9E</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
+				<string>C8F7E3D1-4B2A-4D89-9E12-7A6B5C4D3E2F</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -189,13 +75,13 @@
 		</array>
 	</dict>
 	<key>createdby</key>
-	<string></string>
+	<string>KAI CHU CHUNG</string>
 	<key>description</key>
-	<string>A workflow to save clipboard content to file.</string>
+	<string>Preview text clipboard history and save as a note with filename templates in Alfred 6.</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
-	<string>Clip2File</string>
+	<string>Clip2Note</string>
 	<key>objects</key>
 	<array>
 		<dict>
@@ -204,11 +90,11 @@
 				<key>argumenttype</key>
 				<integer>2</integer>
 				<key>keyword</key>
-				<string>Clip2File</string>
+				<string>Clip2Note</string>
 				<key>subtext</key>
-				<string></string>
+				<string>Browse clipboard history with live preview and save as a note</string>
 				<key>text</key>
-				<string>save clipboard content to file.</string>
+				<string>Save clipboard text to note</string>
 				<key>withspace</key>
 				<false/>
 			</dict>
@@ -222,6 +108,23 @@
 		<dict>
 			<key>config</key>
 			<dict>
+				<key>launchmode</key>
+				<integer>1</integer>
+				<key>path</key>
+				<string>history.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>9C8E0459-D6EC-4534-8670-9216C31772B8</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
 				<key>alfredfiltersresults</key>
 				<true/>
 				<key>alfredfiltersresultsmatchmode</key>
@@ -233,7 +136,7 @@
 				<key>argumenttype</key>
 				<integer>1</integer>
 				<key>escaping</key>
-				<integer>68</integer>
+				<integer>102</integer>
 				<key>keyword</key>
 				<string>g2</string>
 				<key>queuedelaycustom</key>
@@ -245,80 +148,19 @@
 				<key>queuemode</key>
 				<integer>1</integer>
 				<key>runningsubtext</key>
-				<string></string>
+				<string>Listing open QSpace Pro / Finder windows…</string>
 				<key>script</key>
-				<string>(() =&gt; {
-    let output = [];
-
-    // Handle QSpace Pro Windows
-    const QSpacePro = Application("QSpace Pro");
-    const qSpaceProWindows = QSpacePro.windows();
-
-    if (qSpaceProWindows.length &gt; 0) {
-        qSpaceProWindows.forEach((window, index) =&gt; {
-            output.push({
-                uid: `QSpace Pro ${index + 1}`,
-                title: `QSpace Pro - ${window.name()}`,
-                subtitle: decodeURIComponent(window.rootItem.urlstr()).slice(7),
-                arg: decodeURIComponent(window.rootItem.urlstr()).slice(7),
-                variables: {
-                    action: "activate_qspace",
-                    windowId: window.id()
-                },
-                icon: {
-                    "path": "/Applications/QSpace Pro.app",
-                    "type": "fileicon"
-                }
-            });
-        });
-    } else {
-        console.log("No QSpace Pro windows found.");
-    }
-
-    // Handle Finder Windows
-    const Finder = Application('Finder');
-    const finderWindows = Finder.windows();
-
-    finderWindows.forEach((window, index) =&gt; {
-        try {
-            const windowName = window.target().name();
-            const windowPath = window.target().url().replace(/^file:\/\//, ''); // Convert to POSIX path
-            output.push({
-                uid: `Finder ${index + 1}`,
-                title: `Finder - ${windowName}`,
-                subtitle: windowPath,
-                arg: windowPath,
-                variables: {
-                    action: "activate_finder",
-                    windowId: window.id()
-                },
-                icon: {
-                    "path": "/System/Library/CoreServices/Finder.app",
-                    "type": "fileicon"
-                }
-            });
-        } catch (error) {
-            // Skip windows that cause an error
-        }
-    });
-
-    if (output.length &gt; 0) {
-        const alfredJSON = JSON.stringify({ items: output });
-        return alfredJSON;
-    } else {
-        return JSON.stringify({ items: [] });
-    }
-})();</string>
+				<string></string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
-				<string></string>
+				<string>scripts/list_folders.py</string>
 				<key>subtext</key>
 				<string>Pick up QSpace Pro or Finder</string>
 				<key>title</key>
 				<string>Go to QSpace Pro or Finder</string>
 				<key>type</key>
-				<integer>7</integer>
+				<integer>8</integer>
 				<key>withspace</key>
 				<true/>
 			</dict>
@@ -332,243 +174,37 @@
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>alfredfiltersresults</key>
-				<true/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<true/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>1</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>./exe listHistory</string>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>0</integer>
-				<key>withspace</key>
-				<true/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>9C8E0459-D6EC-4534-8670-9216C31772B8</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
 				<key>argument</key>
 				<string></string>
 				<key>passthroughargument</key>
 				<false/>
 				<key>variables</key>
 				<dict>
-					<key>content</key>
+					<key>preset_folder</key>
 					<string>{query}</string>
 				</dict>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.utility.argument</string>
 			<key>uid</key>
-			<string>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</string>
+			<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>concurrently</key>
-				<false/>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>script</key>
-				<string>filePath="$folderName/$fileName"
-
-# 寫入檔案
-printf "%s" "$content" &gt; "$filePath"
-
-echo "$fileName"</string>
-				<key>scriptargtype</key>
+				<key>launchmode</key>
 				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>type</key>
-				<integer>11</integer>
+				<key>path</key>
+				<string>save.alfredui</string>
+				<key>stackview</key>
+				<false/>
 			</dict>
 			<key>type</key>
-			<string>alfred.workflow.action.script</string>
+			<string>alfred.workflow.userinterface.alfredui</string>
 			<key>uid</key>
-			<string>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</string>
-			<key>version</key>
-			<integer>2</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>concurrently</key>
-				<false/>
-				<key>escaping</key>
-				<integer>68</integer>
-				<key>script</key>
-				<string>ObjC.import('Foundation')
-
-const QSpacePro = Application("QSpace Pro")
-
-let selectedItems = QSpacePro.selectedItems()
-let url
-
-if (selectedItems.length &gt; 0) {
-    url = selectedItems[0].urlstr()
-} else {
-    url = QSpacePro.rootItem.urlstr()
-}
-
-// URL → path
-let path = decodeURIComponent(url).slice(7)
-
-// 判斷 file / directory
-let fileManager = $.NSFileManager.defaultManager
-let isDir = Ref()
-
-fileManager.fileExistsAtPathIsDirectory($(path), isDir)
-
-if (isDir[0]) {
-    path
-} else {
-    path.substring(0, path.lastIndexOf('/'))
-}</string>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>type</key>
-				<integer>7</integer>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.action.script</string>
-			<key>uid</key>
-			<string>95086502-D312-45B6-8C62-B1ADC095623A</string>
-			<key>version</key>
-			<integer>2</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>concurrently</key>
-				<false/>
-				<key>escaping</key>
-				<integer>102</integer>
-				<key>script</key>
-				<string># 計算 folderDisplay
-folderDisplay=$(python3 - &lt;&lt;'PY' "$folderName"
-import sys
-from pathlib import Path
-
-path = Path(sys.argv[1])
-
-# 保留最後幾層
-keep_parts = 3
-
-# 每層最多幾個字
-max_len = 20
-
-parts = list(path.parts)
-
-# 去掉根目錄 /Users 這種前面部分，只保留尾端幾層
-tail_parts = parts[-keep_parts:]
-
-def trunc(s, n):
-    return s if len(s) &lt;= n else s[:n-1] + "…"
-
-tail_parts = [trunc(p, max_len) for p in tail_parts]
-
-print("…/" + "/".join(tail_parts))
-PY
-)
-
-cat &lt;&lt;EOF
-{
-  "alfredworkflow": {
-    "variables": {
-      "folderName": "$folderName",
-      "folderDisplay": "$folderDisplay"
-    }
-  }
-}
-EOF</string>
-				<key>scriptargtype</key>
-				<integer>1</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>type</key>
-				<integer>11</integer>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.action.script</string>
-			<key>uid</key>
-			<string>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</string>
-			<key>version</key>
-			<integer>2</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>argumenttype</key>
-				<integer>0</integer>
-				<key>subtext</key>
-				<string>Save to {var:folderDisplay}</string>
-				<key>text</key>
-				<string>New File Name</string>
-				<key>withspace</key>
-				<true/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.keyword</string>
-			<key>uid</key>
-			<string>029CBB09-328B-48A9-9376-F4F741D33812</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>lastpathcomponent</key>
-				<false/>
-				<key>onlyshowifquerypopulated</key>
-				<false/>
-				<key>removeextension</key>
-				<false/>
-				<key>text</key>
-				<string>Saved to {var:folderDisplay}/{var:fileName}</string>
-				<key>title</key>
-				<string>Clip2file</string>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.output.notification</string>
-			<key>uid</key>
-			<string>B8F98AA3-A747-42B6-842C-6B7967AACE09</string>
+			<string>C8F7E3D1-4B2A-4D89-9E12-7A6B5C4D3E2F</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
@@ -584,7 +220,7 @@ EOF</string>
 				<key>acceptsurls</key>
 				<true/>
 				<key>name</key>
-				<string>Clip2file</string>
+				<string>Clip2Note</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.trigger.universalaction</string>
@@ -604,6 +240,8 @@ EOF</string>
 				<dict>
 					<key>content</key>
 					<string>{query}</string>
+					<key>preset_folder</key>
+					<string></string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -613,170 +251,148 @@ EOF</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>argument</key>
-				<string></string>
-				<key>passthroughargument</key>
-				<false/>
-				<key>variables</key>
-				<dict>
-					<key>fileName</key>
-					<string>{query}</string>
-				</dict>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.utility.argument</string>
-			<key>uid</key>
-			<string>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>argument</key>
-				<string></string>
-				<key>passthroughargument</key>
-				<false/>
-				<key>variables</key>
-				<dict>
-					<key>folderName</key>
-					<string>{query}</string>
-				</dict>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.utility.argument</string>
-			<key>uid</key>
-			<string>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>type</key>
-				<integer>0</integer>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.utility.transform</string>
-			<key>uid</key>
-			<string>AEFB09DB-F78C-4621-A49E-962649DAED9E</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
 	</array>
 	<key>readme</key>
-	<string></string>
+	<string>Clip2Note (Alfred 6)
+
+1. Trigger Clip2Note to browse text clipboard history with a live Markdown preview (↑↓ preview, ↩ open save sheet).
+2. Pick filename template, extension template, and target folder (Z-order QSpace Pro / Finder via fmctl).
+
+Template placeholders:
+- {title} (or {query}): default title text
+- {YYYYMMDD}, {YYYY-MM-DD}, {YYYY}, {MM}, {DD}, {HHMM}, {HHMMSS}
+
+Existing files are never overwritten; collisions are automatically numbered as "name (1).ext".</string>
 	<key>uidata</key>
 	<dict>
-		<key>029CBB09-328B-48A9-9376-F4F741D33812</key>
-		<dict>
-			<key>xpos</key>
-			<real>1260</real>
-			<key>ypos</key>
-			<real>405</real>
-		</dict>
 		<key>076823E8-9EFA-43F7-B086-2C45A8A31C5A</key>
 		<dict>
 			<key>xpos</key>
-			<real>540</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>90</real>
+			<real>290</real>
 		</dict>
 		<key>12B6C79D-3EB2-4EDC-B7A5-55B1839EE6F2</key>
 		<dict>
 			<key>xpos</key>
 			<real>30</real>
 			<key>ypos</key>
-			<real>90</real>
+			<real>105</real>
 		</dict>
 		<key>505F606A-49AF-4A7C-9ABD-FEE8414BD0A5</key>
 		<dict>
 			<key>xpos</key>
-			<real>1025</real>
+			<real>330</real>
 			<key>ypos</key>
-			<real>435</real>
-		</dict>
-		<key>6DE8BAA5-AFA5-4B1B-94CD-BCC7D70987DF</key>
-		<dict>
-			<key>xpos</key>
-			<real>1505</real>
-			<key>ypos</key>
-			<real>405</real>
+			<real>320</real>
 		</dict>
 		<key>735D6C75-D227-4B86-AD73-2CF169696BF1</key>
 		<dict>
 			<key>xpos</key>
 			<real>30</real>
 			<key>ypos</key>
-			<real>405</real>
-		</dict>
-		<key>95086502-D312-45B6-8C62-B1ADC095623A</key>
-		<dict>
-			<key>note</key>
-			<string>Grab frontmost directory</string>
-			<key>xpos</key>
-			<real>735</real>
-			<key>ypos</key>
-			<real>405</real>
+			<real>435</real>
 		</dict>
 		<key>9C8E0459-D6EC-4534-8670-9216C31772B8</key>
 		<dict>
 			<key>xpos</key>
-			<real>215</real>
+			<real>230</real>
 			<key>ypos</key>
-			<real>90</real>
-		</dict>
-		<key>A86241ED-639A-44F7-AC9B-6CB83D3DFEF0</key>
-		<dict>
-			<key>xpos</key>
-			<real>435</real>
-			<key>ypos</key>
-			<real>120</real>
+			<real>105</real>
 		</dict>
 		<key>AA897C7E-8C2F-4AAA-87F3-991F649F3CEE</key>
 		<dict>
 			<key>xpos</key>
-			<real>430</real>
+			<real>325</real>
 			<key>ypos</key>
-			<real>435</real>
+			<real>465</real>
 		</dict>
-		<key>ADD69B85-CFBB-475D-9DCE-9244623E4DF5</key>
+		<key>C8F7E3D1-4B2A-4D89-9E12-7A6B5C4D3E2F</key>
 		<dict>
 			<key>xpos</key>
-			<real>1415</real>
+			<real>510</real>
 			<key>ypos</key>
-			<real>435</real>
-		</dict>
-		<key>AEFB09DB-F78C-4621-A49E-962649DAED9E</key>
-		<dict>
-			<key>xpos</key>
-			<real>960</real>
-			<key>ypos</key>
-			<real>435</real>
-		</dict>
-		<key>B8F98AA3-A747-42B6-842C-6B7967AACE09</key>
-		<dict>
-			<key>xpos</key>
-			<real>1660</real>
-			<key>ypos</key>
-			<real>405</real>
-		</dict>
-		<key>EB126F1C-DBD8-47F4-8A6E-B7C4DC1AB61A</key>
-		<dict>
-			<key>xpos</key>
-			<real>1105</real>
-			<key>ypos</key>
-			<real>405</real>
+			<real>375</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
-	<array/>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>z community DS8K {title} - {YYYYMMDD}
+{title} - {YYYYMMDD}
+{YYYYMMDD} {title}
+{title}</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>5</integer>
+			</dict>
+			<key>description</key>
+			<string>One filename template per line. Supports {title}, {YYYYMMDD}, {YYYY-MM-DD}, {YYYY}, {MM}, {DD}, {HHMM}.</string>
+			<key>label</key>
+			<string>Filename Templates</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>filename_templates</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>md
+txt
+json
+yaml
+sh
+py
+log</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>6</integer>
+			</dict>
+			<key>description</key>
+			<string>One file extension per line (e.g. md, txt, or "md | Markdown"). Populates the Extension dropdown.</string>
+			<key>label</key>
+			<string>Extension Templates</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>extension_templates</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>meeting notes</string>
+				<key>placeholder</key>
+				<string>e.g. meeting notes</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Default text substituted for {title} when applying a template.</string>
+			<key>label</key>
+			<string>Default Title</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>default_title</string>
+		</dict>
+	</array>
 	<key>version</key>
-	<string>0.1.0</string>
+	<string>0.0.0-dev</string>
 	<key>webaddress</key>
-	<string>https://github.com/cage1016/alfred-clip2file</string>
+	<string>https://github.com/cage1016/alfred-clip2note</string>
 </dict>
 </plist>

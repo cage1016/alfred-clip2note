@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Alfred UI script: open a native save sheet on top of the clipboard history window."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+WORKFLOW_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+if str(WORKFLOW_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(WORKFLOW_SCRIPTS))
+
+from clip2note_lib import (  # noqa: E402
+    clean_ext,
+    format_folder_display,
+    list_open_folders,
+    parse_extensions,
+    parse_templates,
+    render_template,
+    resolve_filename,
+)
+
+
+def main() -> int:
+    selected_text = sys.argv[1] if len(sys.argv) > 1 else ""
+    if selected_text == "<null>":
+        selected_text = ""
+
+    templates = parse_templates(os.environ.get("filename_templates", ""))
+    last_template = os.environ.get("last_template", "")
+    selected_template = last_template if last_template in templates else templates[0]
+
+    default_title = os.environ.get("default_title", "meeting notes")
+    if default_title == "<null>":
+        default_title = ""
+
+    extensions = parse_extensions(os.environ.get("extension_templates", ""))
+    ext_values = {v for v, _ in extensions}
+    ext_items = []
+    for val, label in extensions:
+        if val == "none" and ext_items:
+            ext_items.append({"type": "separator"})
+        ext_items.append({"text": label, "value": val})
+
+    last_ext = clean_ext(os.environ.get("last_extension", ""))
+    custom_ext = ""
+    if last_ext and last_ext in ext_values:
+        selected_ext = last_ext
+    elif last_ext:
+        selected_ext = "none"
+        custom_ext = last_ext
+    else:
+        selected_ext = extensions[0][0] if extensions else "md"
+
+    template_items = [{"text": tpl, "value": tpl} for tpl in templates]
+    initial_filename = render_template(selected_template, title=default_title)
+
+    folders = list_open_folders()
+    folder_items = [{"text": cand.label, "value": cand.path} for cand in folders]
+    selected_folder = folder_items[0]["value"] if folder_items else ""
+
+    lines = len(selected_text.splitlines()) if selected_text else 0
+    chars = len(selected_text)
+    meta_text = f"{lines} lines · {chars:,} chars"
+
+    try:
+        resolved = resolve_filename(initial_filename, selected_ext=selected_ext, custom_ext=custom_ext)
+        folder_disp = format_folder_display(selected_folder) if selected_folder else ""
+        status_text = f"→ {folder_disp}/{resolved}" if folder_disp else f"→ {resolved}"
+        status_colour = "secondaryLabelColor"
+    except ValueError as exc:
+        status_text = str(exc)
+        status_colour = "systemOrangeColor"
+
+    save_action = {
+        "type": "script",
+        "src": "../save.alfredui/scripts/save_file",
+        "args": [
+            "{value:folder_picker.selected.value}",
+            "{value:filename_input.text}",
+            "{value:ext_picker.selected.value}",
+            "{value:custom_ext_input.text}",
+            "{value:template_picker.selected.value}",
+        ],
+    }
+
+    preview_action = {
+        "type": "script",
+        "src": "../save.alfredui/scripts/apply_template",
+        "args": [
+            "preview",
+            "{value:template_picker.selected.value}",
+            "{value:filename_input.text}",
+            "{value:ext_picker.selected.value}",
+            "{value:custom_ext_input.text}",
+            "{value:folder_picker.selected.value}",
+        ],
+    }
+
+    sheet_root = {
+        "id": "save_sheet_root",
+        "type": "view",
+        "layout": "border",
+        "padding": 16,
+        "spacing": 12,
+        "constraints": {"size": {"width": 600, "height": 250}},
+        "components": [
+            {
+                "id": "sheet_header",
+                "type": "view",
+                "layout": "border",
+                "spacing": 8,
+                "constraints": {"region": "top"},
+                "components": [
+                    {
+                        "id": "sheet_title",
+                        "type": "label",
+                        "text": "Clip2Note — Filename",
+                        "font": {"size": "medium", "weight": "semibold"},
+                        "constraints": {"region": "left", "position": "left"},
+                    },
+                    {
+                        "id": "meta_label",
+                        "type": "label",
+                        "text": meta_text,
+                        "colour": "secondaryLabelColor",
+                        "font": {"size": "small", "monospaced": "digits"},
+                        "textalign": "right",
+                        "constraints": {"region": "right", "position": "right"},
+                    },
+                ],
+            },
+            {
+                "id": "sheet_form",
+                "type": "view",
+                "layout": "form",
+                "spacing": 8,
+                "constraints": {"region": "centre"},
+                "components": [
+                    {"type": "label", "text": "Template"},
+                    {
+                        "id": "template_picker",
+                        "type": "picker",
+                        "items": template_items,
+                        "selected": selected_template,
+                        "events": [
+                            {
+                                "triggers": ["changed"],
+                                "action": {
+                                    "type": "script",
+                                    "src": "../save.alfredui/scripts/apply_template",
+                                    "args": [
+                                        "template",
+                                        "{value:template_picker.selected.value}",
+                                        "{value:filename_input.text}",
+                                        "{value:ext_picker.selected.value}",
+                                        "{value:custom_ext_input.text}",
+                                        "{value:folder_picker.selected.value}",
+                                    ],
+                                },
+                            }
+                        ],
+                    },
+                    {"type": "label", "text": "Filename"},
+                    {
+                        "id": "filename_input",
+                        "type": "textfield",
+                        "text": initial_filename,
+                        "placeholder": "Enter filename (optional .ext overrides Extension)",
+                        "focus": True,
+                        "bordered": True,
+                        "events": [
+                            {
+                                "triggers": ["typingstopped"],
+                                "action": {
+                                    "type": "script",
+                                    "src": "../save.alfredui/scripts/apply_template",
+                                    "args": [
+                                        "filename",
+                                        "{value:template_picker.selected.value}",
+                                        "{value:filename_input.text}",
+                                        "{value:ext_picker.selected.value}",
+                                        "{value:custom_ext_input.text}",
+                                        "{value:folder_picker.selected.value}",
+                                    ],
+                                },
+                            },
+                            {"triggers": ["actioned"], "action": save_action},
+                        ],
+                    },
+                    {"type": "label", "text": "Extension"},
+                    {
+                        "id": "format_row",
+                        "type": "view",
+                        "layout": "border",
+                        "spacing": 8,
+                        "components": [
+                            {
+                                "id": "ext_picker",
+                                "type": "picker",
+                                "constraints": {"region": "centre"},
+                                "items": ext_items,
+                                "selected": selected_ext,
+                                "events": [
+                                    {
+                                        "triggers": ["changed"],
+                                        "action": {
+                                            "type": "script",
+                                            "src": "../save.alfredui/scripts/apply_template",
+                                            "args": [
+                                                "ext",
+                                                "{value:template_picker.selected.value}",
+                                                "{value:filename_input.text}",
+                                                "{value:ext_picker.selected.value}",
+                                                "{value:custom_ext_input.text}",
+                                                "{value:folder_picker.selected.value}",
+                                            ],
+                                        },
+                                    }
+                                ],
+                            },
+                            {
+                                "id": "custom_ext_input",
+                                "type": "textfield",
+                                "text": custom_ext,
+                                "placeholder": "Custom ext (e.g. csv)",
+                                "bordered": True,
+                                "constraints": {
+                                    "region": "right",
+                                    "size": {"width": 150, "height": 0},
+                                },
+                                "events": [
+                                    {
+                                        "triggers": ["typingstopped"],
+                                        "action": {
+                                            "type": "script",
+                                            "src": "../save.alfredui/scripts/apply_template",
+                                            "args": [
+                                                "custom_ext",
+                                                "{value:template_picker.selected.value}",
+                                                "{value:filename_input.text}",
+                                                "{value:ext_picker.selected.value}",
+                                                "{value:custom_ext_input.text}",
+                                                "{value:folder_picker.selected.value}",
+                                            ],
+                                        },
+                                    },
+                                    {"triggers": ["actioned"], "action": save_action},
+                                ],
+                            },
+                        ],
+                    },
+                    {"type": "label", "text": "Folder"},
+                    {
+                        "id": "folder_row",
+                        "type": "view",
+                        "layout": "border",
+                        "spacing": 8,
+                        "components": [
+                            {
+                                "id": "folder_picker",
+                                "type": "picker",
+                                "constraints": {"region": "centre"},
+                                "items": folder_items,
+                                "selected": selected_folder,
+                                "events": [{"triggers": ["changed"], "action": preview_action}],
+                            },
+                            {
+                                "id": "browse_btn",
+                                "type": "button",
+                                "text": "Browse…",
+                                "constraints": {"region": "right"},
+                                "events": [
+                                    {
+                                        "triggers": ["actioned"],
+                                        "action": {
+                                            "type": "json",
+                                            "src": {
+                                                "opendialog": {
+                                                    "canchoosefiles": False,
+                                                    "canchoosefolders": True,
+                                                    "multiselect": False,
+                                                    "prompt": "Choose Folder",
+                                                    "setvariable": "picked_folder",
+                                                    "action": {
+                                                        "type": "script",
+                                                        "src": "../save.alfredui/scripts/choose_folder",
+                                                        "args": [
+                                                            "{var:picked_folder}",
+                                                            "{value:filename_input.text}",
+                                                            "{value:ext_picker.selected.value}",
+                                                            "{value:custom_ext_input.text}",
+                                                        ],
+                                                    },
+                                                }
+                                            },
+                                        },
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                "id": "sheet_footer",
+                "type": "view",
+                "layout": "border",
+                "spacing": 8,
+                "constraints": {"region": "bottom"},
+                "components": [
+                    {
+                        "id": "status_label",
+                        "type": "label",
+                        "text": status_text,
+                        "colour": status_colour,
+                        "font": {"size": "small"},
+                        "linebreak": "truncatemiddle",
+                        "constraints": {
+                            "region": "centre",
+                            "position": "left",
+                            "stretch": "horizontal",
+                        },
+                    },
+                    {
+                        "id": "sheet_buttons",
+                        "type": "view",
+                        "layout": "inline",
+                        "direction": "horizontal",
+                        "spacing": 8,
+                        "constraints": {"region": "right"},
+                        "components": [
+                            {
+                                "id": "cancel_btn",
+                                "type": "button",
+                                "text": "Cancel",
+                                "events": [
+                                    {
+                                        "triggers": ["actioned"],
+                                        "action": {
+                                            "type": "json",
+                                            "src": {"sheet": {"close": "save_sheet"}},
+                                        },
+                                    }
+                                ],
+                            },
+                            {
+                                "id": "save_btn",
+                                "type": "button",
+                                "text": "Save",
+                                "shortcut": "⌘↩",
+                                "events": [{"triggers": ["actioned"], "action": save_action}],
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+
+    action = {
+        "variables": {
+            "content": selected_text,
+            "folder_items": folder_items,
+        },
+        "sheet": {
+            "id": "save_sheet",
+            "closeonescape": True,
+            "root": sheet_root,
+        },
+    }
+    print(json.dumps(action, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
