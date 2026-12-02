@@ -176,3 +176,7 @@ testenv
 coverage.txt
 .workflow/prefs.plist
 test
+*.alfredworkflow
+dist/
+__pycache__/
+*.pyc
